@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111316" />
+    <meta name="description" content="네온 베이의 자유로운 거리와 긴 밤. 달리고, 운전하고, 당신만의 길을 선택하는 오리지널 오픈월드 액션 RPG." />
+    <title>NEON BAY — AFTER HOURS</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main id="start-screen" class="start-screen">
+      <div class="start-noise"></div>
+      <header class="start-top"><a class="wordmark" href="#"><span>NEON</span> BAY<span class="wordmark-dot">®</span></a><span class="edition">AFTER HOURS · A CITY STORY</span></header>
+      <section class="start-copy">
+        <p class="start-kicker"><span class="live-dot"></span> WELCOME TO THE CITY THAT NEVER SLEEPS</p>
+        <h1>밤은 길고,<br /><em>빚은 더 길다.</em></h1>
+        <p class="start-description">야자수 그림자 아래 번쩍이는 네온, 끝없이 이어지는 해안도로.<br />네온 베이에서 두 사람의 인생이 다시 얽히기 시작한다.</p>
+        <div class="character-picks">
+          <button class="character-pick selected" data-action="pick-character" data-id="yuna">
+            <span class="character-number">01 / DRIVER</span><strong>한유나</strong><span>도주 운전수 · 빠른 차, 빠른 판단</span>
+          </button>
+          <button class="character-pick" data-action="pick-character" data-id="tae">
+            <span class="character-number">02 / FIXER</span><strong>강태오</strong><span>거리 해결사 · 단단한 체력, 정밀 사격</span>
+          </button>
+        </div>
+        <button class="start-button" data-action="start-game">도시로 들어가기 <span>↗</span></button>
+        <p class="start-controls">키보드 + 마우스 권장 · 진행 상황 자동 저장</p>
+      </section>
+      <div class="start-art" aria-hidden="true">
+        <div class="sun"></div><div class="skyline skyline-back"></div><div class="skyline skyline-front"></div>
+        <div class="palm palm-left"><i></i></div><div class="palm palm-right"><i></i></div>
+        <div class="start-car"><span></span></div>
+        <div class="art-location">VICE COAST <small>FL · 02:17 AM</small></div>
+      </div>
+      <footer class="start-footer"><span>AN ORIGINAL OPEN-CITY ACTION RPG</span><span>FICTIONAL CITY · FICTIONAL STORY</span></footer>
+    </main>
+
+    <div id="game-screen" class="game-screen" hidden>
+      <header class="game-topbar">
+        <a class="wordmark compact" href="#"><span>NEON</span> BAY<span class="wordmark-dot">®</span></a>
+        <div class="top-center"><span id="district-label">LITTLE HAVANA</span><span class="top-separator">/</span><span id="clock-label">02:17 AM</span></div>
+        <div class="top-right"><span id="wanted-stars" class="wanted-stars"></span><span class="cash-label">$<b id="cash-value">0</b></span><button class="icon-button" data-action="open-phone" aria-label="휴대폰 열기">▣ <span>PHONE</span></button></div>
+      </header>
+      <div class="world-layout">
+        <aside class="game-sidebar">
+          <div class="player-card">
+            <div class="player-avatar" id="player-avatar">Y</div>
+            <div class="player-identity"><strong id="player-name">한유나</strong><span id="player-role">도주 운전수</span></div>
+            <button class="switch-character" data-action="switch-character" title="캐릭터 전환 (Tab)">⇄</button>
+            <div class="player-level"><span>REP <b id="player-level">01</b></span><span id="xp-label">0 / 180 XP</span></div>
+            <div class="xp-track"><i id="xp-fill"></i></div>
+            <div class="stat-bar"><span>♥</span><div><i id="health-fill"></i></div><b id="health-value">100</b></div>
+            <div class="stat-bar armor"><span>▰</span><div><i id="armor-fill"></i></div><b id="armor-value">0</b></div>
+          </div>
+          <div class="minimap-wrap">
+            <div class="mini-head"><span>NEON BAY</span><span>GPS <i>●</i></span></div>
+            <canvas id="minimap" width="240" height="180"></canvas>
+            <div id="mini-legend" class="mini-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-mission"></i> JOB</span></div>
+          </div>
+          <div class="active-mission" id="active-mission-card">
+            <div class="section-eyebrow">CURRENT JOB <span class="job-pulse"></span></div>
+            <h2 id="job-title">프롤로그: 돌아온 밤</h2>
+            <p id="job-description">휴대폰에서 첫 일거리를 확인해.</p>
+            <div class="job-distance"><span>OBJECTIVE</span><b id="job-distance">휴대폰을 열어 의뢰 확인</b></div>
+          </div>
+          <div class="sidebar-bottom"><span class="save-indicator"><i></i><b id="save-label">저장됨</b></span><button data-action="open-phone" class="sidebar-phone">휴대폰 · 임무 / 차고 / 상점 <span>↗</span></button></div>
+        </aside>
+        <main class="world-main">
+          <div class="canvas-wrap">
+            <canvas id="city-canvas" width="1100" height="680" aria-label="네온 베이 오픈월드. WASD 이동, 마우스 사격, E 상호작용, F 차량 탑승"></canvas>
+            <div class="canvas-vignette"></div>
+            <div class="world-hud-top"><span id="weather-label"><i>☼</i> CLEAR · 27°C</span><span id="vehicle-hud" hidden>▰ <b>COUPE</b> <i id="speed-value">0</i> MPH</span></div>
+            <div class="interaction-prompt" id="interaction-prompt" hidden><kbd>E</kbd> <span id="prompt-text">상호작용</span></div>
+            <div class="toast" id="toast" aria-live="polite"></div>
+            <div class="world-brand"><span>NB</span><small>V. BAY<br />EST. 1986</small></div>
+            <div id="phone-panel" class="phone-panel" hidden></div>
+            <div class="touch-pad" id="touch-pad">
+              <div class="touch-arrows">
+                <button data-action="touch-key" data-key="w">▲</button>
+                <span><button data-action="touch-key" data-key="a">◀</button><button data-action="touch-key" data-key="s">▼</button><button data-action="touch-key" data-key="d">▶</button></span>
+              </div>
+              <div class="touch-buttons"><button data-action="touch-action" data-id="fire">FIRE</button><button data-action="touch-action" data-id="dodge">DODGE</button><button data-action="touch-action" data-id="interact">ENTER</button></div>
+            </div>
+          </div>
+          <div class="controls-strip"><span><kbd>W A S D</kbd> 이동 / 운전</span><span><kbd>마우스</kbd> 조준 · 클릭 사격</span><span><kbd>E</kbd> 탑승 · 상호작용</span><span><kbd>SHIFT</kbd> 달리기</span><span><kbd>SPACE</kbd> 구르기 / 핸드브레이크</span><span><kbd>F</kbd> 차에서 내리기</span></div>
+        </main>
+      </div>
+    </div>
+    <script type="application/json" id="game-meta">{"original":true}</script>
+  </body>
+</html>
